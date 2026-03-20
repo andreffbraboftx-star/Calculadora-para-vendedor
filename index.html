@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Troco</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 300px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #2e86de;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #1b4f72;
+    }
+
+    .resultado {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: green;
+    }
+
+    .erro {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Calculadora de Troco</h2>
+
+  <input type="text" id="total" placeholder="Valor da compra (R$)">
+  <input type="text" id="pago" placeholder="Valor pago (R$)">
+
+  <button onclick="calcularTroco()">Calcular</button>
+
+  <div id="resultado" class="resultado"></div>
+</div>
+
+<script>
+  function formatarValor(valor) {
+    return valor.replace(",", ".");
+  }
+
+  function calcularTroco() {
+    let total = document.getElementById("total").value;
+    let pago = document.getElementById("pago").value;
+
+    total = parseFloat(formatarValor(total));
+    pago = parseFloat(formatarValor(pago));
+
+    let resultado = document.getElementById("resultado");
+
+    if (isNaN(total) || isNaN(pago)) {
+      resultado.innerHTML = "<span class='erro'>Digite valores válidos!</span>";
+      return;
+    }
+
+    if (pago < total) {
+      resultado.innerHTML = "<span class='erro'>Valor insuficiente!</span>";
+      return;
+    }
+
+    let troco = pago - total;
+
+    resultado.innerHTML = "Troco: R$ " + troco.toFixed(2);
+
+    // Limpar campos automaticamente
+    document.getElementById("total").value = "";
+    document.getElementById("pago").value = "";
+  }
+</script>
+
+</body>
+</html>
